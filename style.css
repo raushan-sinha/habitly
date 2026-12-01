@@ -1,0 +1,703 @@
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    /* Colors */
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --teal-dark: #0F9F91;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+    --text-primary: #0B1F3A;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+    --success-light: #CCFBF1;
+
+    /* Spacing (8px system) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-7: 56px;
+
+    /* Other */
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(11, 31, 58, 0.06);
+    --transition: all 0.25s ease;
+}
+
+
+/* =========================================
+   2. RESET & GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+    background: var(--navy);
+    color: var(--white);
+    padding: var(--space-2) var(--space-4);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-icon {
+    font-size: 27px;
+}
+
+.header-date {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #CBD5E1;
+}
+
+
+/* =========================================
+   4. MAIN CONTAINER
+========================================= */
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4);
+
+    flex: 1;
+}
+
+
+/* =========================================
+   5. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+
+    margin-bottom: var(--space-6);
+}
+
+.welcome-label,
+.section-label {
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: var(--space-1);
+}
+
+.welcome-section h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    max-width: 650px;
+}
+
+.welcome-section h1 span {
+    color: var(--teal);
+}
+
+.welcome-description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-top: var(--space-1);
+}
+
+.welcome-emoji {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: #CCFBF1;
+    border-radius: 24px;
+    font-size: 42px;
+}
+
+
+/* =========================================
+   6. SUMMARY STATISTICS
+========================================= */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+
+    margin-bottom: var(--space-7);
+}
+
+.stat-card {
+    background: var(--white);
+    padding: var(--space-3);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(11, 31, 58, 0.09);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 17px;
+}
+
+.completed-icon {
+    background: #CCFBF1;
+    color: #0F766E;
+    font-weight: 800;
+}
+
+.streak-icon {
+    background: #FEF3C7;
+}
+
+.weekly-icon {
+    background: #DBEAFE;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: var(--space-2);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.stat-card h2 span {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.stat-description {
+    margin-top: var(--space-1);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   7. HABITS SECTION
+========================================= */
+
+.habits-section {
+    width: 100%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+
+    margin-bottom: var(--space-3);
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.habit-count {
+    background: #E2E8F0;
+    color: var(--navy);
+
+    padding: 6px 14px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   8. HABIT CARDS GRID
+========================================= */
+
+.habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.habit-card {
+    background: var(--white);
+    padding: var(--space-3);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    transition: var(--transition);
+}
+
+.habit-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--teal);
+    box-shadow: 0 12px 25px rgba(20, 184, 166, 0.10);
+}
+
+.habit-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+}
+
+.habit-emoji {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    background: #F1F5F9;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.streak-badge {
+    background: #CCFBF1;
+    color: #0F766E;
+
+    padding: 5px 10px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.habit-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.habit-info p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   9. COMPLETE BUTTON
+========================================= */
+
+.complete-btn {
+    width: 100%;
+    padding: 11px var(--space-2);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+
+    background: var(--teal);
+    color: var(--white);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.complete-btn:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(20, 184, 166, 0.2);
+}
+
+.complete-btn:active {
+    transform: scale(0.98);
+}
+
+.complete-btn:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+.footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+
+    padding: var(--space-3) var(--space-2);
+    text-align: center;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.footer span {
+    color: #EF4444;
+}
+
+.footer strong {
+    color: var(--navy);
+}
+
+.footer a {
+    color: var(--teal-dark);
+    font-weight: 700;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+
+/* Large laptops and desktops: 1280px+ */
+
+@media screen and (min-width: 1280px) {
+
+    .main-container {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .habits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .stats-section {
+        gap: 24px;
+    }
+}
+
+
+/* Laptops and small desktops: 1024px - 1279px */
+
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+
+    .main-container {
+        padding: 40px 32px;
+    }
+
+    .habits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Tablets: 768px - 1023px */
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+
+    .main-container {
+        padding: 40px 24px;
+    }
+
+    .welcome-section {
+        margin-bottom: 40px;
+    }
+
+    .stats-section {
+        gap: 16px;
+        margin-bottom: 48px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .habits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+}
+
+
+/* Large phones and small tablets: 481px - 767px */
+
+@media screen and (min-width: 481px) and (max-width: 767px) {
+
+    .header {
+        padding: 16px 24px;
+    }
+
+    .main-container {
+        padding: 32px 24px;
+    }
+
+    .welcome-section {
+        margin-bottom: 32px;
+    }
+
+    .welcome-emoji {
+        width: 68px;
+        height: 68px;
+        font-size: 32px;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .habits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .habit-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* Mobile phones: 360px - 480px */
+
+@media screen and (max-width: 480px) {
+
+    .header {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-date {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .main-container {
+        padding: 32px 16px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        margin-bottom: 32px;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .welcome-emoji {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 24px;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card h2 {
+        font-size: 26px;
+    }
+
+    .habits-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .habit-card {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .footer {
+        padding: 20px 16px;
+    }
+
+    .footer p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+}
+
+
+/* Extra-small phones: below 360px */
+
+@media screen and (max-width: 359px) {
+
+    .header {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-date {
+        font-size: 10px;
+    }
+
+    .main-container {
+        padding: 24px 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .welcome-emoji {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .habit-card {
+        padding: 16px;
+    }
+
+}
+
+
+/* Accessibility: reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
